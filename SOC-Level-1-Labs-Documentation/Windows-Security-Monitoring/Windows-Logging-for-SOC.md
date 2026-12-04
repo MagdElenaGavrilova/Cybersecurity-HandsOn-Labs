@@ -33,7 +33,7 @@ Start your Windows monitoring journey by learning how to use system logs to dete
 
 ### 1. What Is a Log?
 
-* **Definition:** Every time you start a program, create a file, or log in to a computer, the operating system processes that action and adds a line to a specific journal — recorded time, details about the action, and the user behind it. This is called a log.
+* **Definition:** Every time you start a program, create a file, or log in to a computer, the operating system processes that action and adds a line to a specific journal recorded time, details about the action, and the user behind it. This is called a log.
 * **Why logs are vital for a SOC (Security Operations Center):**
 1. **Incident Response:** They help discover when and how an attack occurred.
 2. **Threat Hunting:** They enable proactive searching for signs of malicious activity.
