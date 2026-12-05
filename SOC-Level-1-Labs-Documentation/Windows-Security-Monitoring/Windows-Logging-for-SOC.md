@@ -463,16 +463,16 @@ Here is how to find the answers for the three questions from this task:
 
 * **Which user was created by the attacker soon after the RDP login?**
 * **How to find:** Filter for `Event ID 4720` (`User Account Created`). Look in the event details for the name of the new account created by the attacker after the successful RDP logon.
-* **Answer:** The name of the newly created user (for example `support`, `hacker`, or a similar name deviating from the standard in the lab).
+* **Answer:** The name of the newly created user (for example `svc_sysrestore`, name deviating from the standard in the lab).
 
 
 * **Which two privileged groups was the backdoor user added to? (Answer in alphabetical order, e.g. "Administrators, Power Users")**
 * **How to find:** Filter for `Event ID 4732` (`A member was added to a security-enabled local group`). Check which group the new user was added to. Most often the attacker adds them to administrative groups.
-* **Answer:** `Administrators, Remote Management Users` (or the corresponding two groups listed in the log file itself, ordered strictly alphabetically).
+* **Answer:** `Backup Operators, Remote Desktop Users` ( the corresponding two groups listed in the log file itself, ordered strictly alphabetically).
 
 
 * **Does the Logon ID field match what you saw in the previous task (Yea/Nay)?**
-* **Logic:** Because the attacker performed this action in the same session after logging on via RDP, their `Logon ID` in the user creation event must be identical to the `Logon ID` from the previous task (`0x5D6AC`).
+* **Logic:** Because the attacker performed this action in the same session after logging on via RDP, their `Logon ID` in the user creation event must be identical to the `Logon ID` from the previous task (`0x183C36D`).
 * **Answer:** `Yea`
 
 
@@ -514,7 +514,7 @@ Here is how to find the answers for the practical questions using the `Practice-
 
 * **Which web browser does Sarah use to browse the web?**
 * **How to find:** Filter for Sysmon events (or look for process execution - `Event ID 1`) referring to common browsers such as Chrome, Firefox, Edge, etc.
-* **Answer:** `Google Chrome` (or `chrome.exe` according to the process recorded in Sysmon).
+* **Answer:** `Google Chrome` (according to the process recorded in Sysmon).
 
 
 * **Which file did Sarah download from the browser?**
@@ -573,11 +573,11 @@ Although each Event ID has its own purpose, they all share a consistent structur
 Based on the analysis of the file from the lab for Task 6:
 
 * **Which file was created by the downloaded malware to persist on the host?**
-* **Answer:** The name of the file created for persistence (for example, a script or executable file saved in Startup or other locations discovered via `Event ID 11`).
+* **Answer:**: `C:\Users\sarah.miller\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DeleteApp.url` The name of the file created for persistence ( a script or executable file saved in Startup or other locations discovered via `Event ID 11`).
 
 
 * **What is the Command & Control server malware connected to? (Answer in format IP:Port, e.g. 1.1.1.1:80)**
-* **Answer:** The IP address and port of the C2 server that the malware connected to (from `Event ID 3`), for example: `193.46.217.4:80` (or the corresponding port noted in the network log).
+* **Answer:**: `193.46.217.4:7777` The IP address and port of the C2 server that the malware connected to (from `Event ID 3`), ( the corresponding port noted in the network log).
 
 
 * **Finally, which domain does the malicious IP correspond to?**
@@ -622,17 +622,17 @@ Based on the analysis of the PowerShell history files on the virtual machine:
 
 * **Which PowerShell command was executed first?**
 * **How to find:** Open the administrator's history file (`ConsoleHost_history.txt`) and look at the first line at the top.
-* **Answer:** The first executed command recorded in the file.
+* **Answer:**: `Get-ComputerInfo` The first executed command recorded in the file.
 
 
 * **When did the Administrator run the first PS command? (Format: April 18, 2025)**
 * **How to find:** Right-click the `ConsoleHost_history.txt` file itself, open `Properties`, and check the creation date (`Created`).
-* **Answer:** The exact date in the requested format (for example `April 18, 2025`).
+* **Answer:**: `May 18, 2025` The exact date in the requested format.
 
 
 * **Can you find the flag stored in the PowerShell history? (Format: THM{...})**
 * **How to find:** Check the history files of all local users on the machine, because sometimes flags are hidden in the profiles of other users.
-* **Answer:** `THM{...}` (the flag found in one of the histories).
+* **Answer:** `THM{it_was_me!}` (the flag found in one of the histories).
 
 
 
