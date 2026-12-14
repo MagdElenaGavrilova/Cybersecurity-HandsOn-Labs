@@ -415,9 +415,9 @@ sudo cat /home/*/.bash_history /root/.bash_history 2>/dev/null | grep "THM{"
 
 What does this command do?
 
-1. `sudo cat /home/*/.bash_history /root/.bash_history` — opens the history files of all regular users in the `/home/` folder, as well as the history of the superuser (`root`).
-2. `2>/dev/null` — hides all errors (for example, if some user doesn't have a `.bash_history` file).
-3. `| grep "THM{"` — filters the output and displays only the line where the flag is hidden.
+1. `sudo cat /home/*/.bash_history /root/.bash_history` = opens the history files of all regular users in the `/home/` folder, as well as the history of the superuser (`root`).
+2. `2>/dev/null` = hides all errors (for example, if some user doesn't have a `.bash_history` file).
+3. `| grep "THM{"` = filters the output and displays only the line where the flag is hidden.
 
 These are flags (`flags` or options) added to the `grep` command to tell the tool how exactly to execute the search: `-E`, `-r`, `-rnw`.
 Here is what each of them means individually:
