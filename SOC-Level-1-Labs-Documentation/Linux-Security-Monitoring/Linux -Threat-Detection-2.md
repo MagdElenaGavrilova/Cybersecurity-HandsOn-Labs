@@ -95,7 +95,9 @@ ps aux
 * **Verification:** Check the `COMMAND` column in `ps aux` for the running antimalware/EDR process and copy its exact full path.
 * **Answer:** `/var/lib/ultrasec/malscan`
 
+<img width="811" height="856" alt="full path of antimalware" src="https://github.com/user-attachments/assets/ca26c52e-f241-415f-ba43-c7394f21c68c" />
 
+---
 
 What each directory in the path means in Linux:
 
@@ -225,6 +227,9 @@ sudo ausearch -i --pid <PPID>
 
 * **Answer:** `/home/itsupport/debug.sh`
 
+<img width="1099" height="279" alt="full path script debug" src="https://github.com/user-attachments/assets/86ddd476-13db-4359-b1a1-2fff57af0ca7" />
+
+---
 
 * **What was the last Discovery command launched by the script?**
 1. **List all processes spawned by that script (`--ppid <SCRIPT_PID>`) to see the last Discovery command:**
@@ -241,6 +246,9 @@ sudo ausearch -i --ppid <SCRIPT_PID>
 
 * **Answer:** `ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu`
 
+<img width="1098" height="415" alt="las script command " src="https://github.com/user-attachments/assets/655a800c-0fa6-4976-a8a1-345af09ec5fe" />
+
+---
 
 * **Looking at the script content, what's the email of the script author?**
 1. **Read the script file to find the author's email address:**
@@ -257,7 +265,9 @@ sudo cat <SCRIPT_PATH>
 
 * **Answer:** `greg@tryhackme.thm`
 
+<img width="1090" height="855" alt="email the authot of script " src="https://github.com/user-attachments/assets/a0bf411f-b5d7-401c-91af-fff6dd95329c" />
 
+---
 
 ### Extra SOC / DFIR & Interview Notes
 
@@ -347,12 +357,18 @@ sudo ausearch -i -x scp
 * In this case I found with this command: `sudo ausearch -i -x wget`
 * **Answer:** `artifacts.elastic.co`
 
+<img width="1097" height="735" alt="elastic domain download script " src="https://github.com/user-attachments/assets/3864d1d7-6452-4df3-82fe-39a8e8be76cc" />
+
+---
 
 2. **What is the full path to the downloaded "helper.sh" script?**
 * Check the output flag (`-O` / `--output` or destination path) and `cwd=` in the `wget`, `curl`, or `scp` audit event referencing `helper.sh` (for example, `/tmp/helper.sh` or `/var/tmp/helper.sh`).
 * In this case I found with this command: `ausearch -i -x curl`
 * **Answer:** *(from output: `/var/tmp/helper.sh`)*
 
+<img width="1113" height="367" alt="full path of helper sh" src="https://github.com/user-attachments/assets/83d0a755-337a-4a7f-8476-267a1068b641" />
+
+---
 
 3. **Which of the downloaded files is more likely to be malicious: The one downloaded with curl or wget?**
 * Compare the URLs, domains, destinations (such as `/tmp` vs. an official vendor domain like Elastic), and user context (`auid`/`uid`) between the `curl` event and the `wget` event:
@@ -392,13 +408,13 @@ sudo ausearch -i -x scp
 * In the following tasks, you see how the previously learned attack tactics appear in real-world intrusions.
 * The walkthrough references CounterCraft and SANS research reports on **Dota3**, a simple yet well-known malware campaign that has infected and continues to infect many Linux systems worldwide (some commands are slightly simplified in the room for readability).
 
-### 2. Stage 1 — Initial Access (Botnet Scanning & SSH Brute-Force)
+### 2. Stage 1 Initial Access (Botnet Scanning & SSH Brute-Force)
 
 * A botnet comprising more than 2,000 distinct IP addresses across 94 countries continuously scans the internet for Linux machines with an exposed SSH service.
 * The botnet runs automated brute-force attacks, primarily targeting the `root` user and testing the top 1,000 weak passwords.
 * Once a valid password is guessed, one of the botnet hosts logs into the victim system via SSH to carry out the next stages of the intrusion.
 
-### 3. Stage 2 — Automated Discovery (Hardware Profiling & System Recon)
+### 3. Stage 2 Automated Discovery (Hardware Profiling & System Recon)
 
 * Immediately inside the SSH session, the threat actor automates Discovery by executing a rapid sequence of commands.
 * Even from the first three lines, an analyst can infer a cryptominer infection, since almost no other malware class prioritizes querying detailed CPU and RAM capacity right away:
@@ -418,7 +434,7 @@ sudo ausearch -i -x scp
 
 
 
-### 4. Stage 3 — Persistence & Competitor Lockout ("King of the Hill" Behavior)
+### 4. Stage 3 Persistence & Competitor Lockout ("King of the Hill" Behavior)
 
 * Although Persistence is not the main topic of this room, Dota3's next commands are easy to follow and demonstrate two classic post-exploitation goals: locking out competing botnets and locking out the legitimate owner while guaranteeing persistent access:
 * **Change the compromised user's password** (to stop rival botnets using the same weak-password list from hijacking the machine):
@@ -480,6 +496,9 @@ grep "Accepted" /home/ubuntu/scenario/auth.log
 * **What to look for:** The line showing `Accepted password for ... from <IP_ADDRESS> port ... ssh2` after failed brute-force attempts—copy that `<IP_ADDRESS>`.
 * **Answer:** `45.9.148.125`
 
+<img width="1177" height="394" alt="ip managed brute force " src="https://github.com/user-attachments/assets/28191025-ee66-455d-aca1-d234328ecc9b" />
+
+---
 
 2. **Which command did the attacker use to list the last logged-in users?**
 ```bash
@@ -491,7 +510,18 @@ ausearch -i -if /home/ubuntu/scenario/audit.log | grep proctitle
 * **What to look for:** Look through the Discovery commands in the `proctitle=` output for the standard Linux command that displays last logged-in users (typically `last` or `lastlog` — check the exact command name that appears in the log!).
 * **Answer:** `last`
 * *I have typed first this command:* `ausearch -i -if /home/ubuntu/scenario/audit.log | grep proctitle` *and then I take the last command `kernupd` and then I use the command:* `ausearch -i -if /home/ubuntu/scenario/audit.log -x kernupd`
+
+<img width="1157" height="855" alt="last command " src="https://github.com/user-attachments/assets/cf40034c-8cd2-47a9-be2e-60ff0807ba48" />
+
+---
+
+<img width="1140" height="851" alt="kernupd" src="https://github.com/user-attachments/assets/ceab5045-cd48-4de3-9b87-9a6e567f9bc6" />
+
+---
+
 * *Result for the command:* `ausearch -i -if /home/ubuntu/scenario/audit.log -x kernupd` — *I saw the ppid `5393` and after that I typed the command:* `ausearch -i -if /home/ubuntu/scenario/audit.log --ppid 5393 | grep 'proctitle='`
+
+<img width="1187" height="498" alt="ppid kernupd" src="https://github.com/user-attachments/assets/b2b5a9e4-3010-457a-b564-281707c9d727" />
 
 
 3. **Which three EDR processes did the attacker look for with "egrep"?** *(Answer Format: Separated by a comma, in alphabetical order — e.g., proc1, proc2, proc3 or proc1,proc2,proc3)*
@@ -504,8 +534,11 @@ ausearch -i -if /home/ubuntu/scenario/audit.log -x egrep
 *(Or check the `proctitle` list from step 2 for `ps aux | egrep ...` or `egrep`.)*
 * *I have found with this command:* `ausearch -i -if /home/ubuntu/scenario/audit.log | grep -C 2 "egrep"`
 * **What to look for:** Look at the regex pattern passed to `egrep` (for example `egrep "falcon|sentinel|wazuh"` or similar three process names), take those three process names, sort them in alphabetical order (A → Z), and separate them with a comma.
+**Answer:** `ds_agent,falcon,sentinel`
+  
+<img width="1190" height="905" alt="egrep" src="https://github.com/user-attachments/assets/e8c3b51f-d452-4560-9dd0-998175251a8f" />
 
-
+---
 
 ### Extra SOC / DFIR & Interview Notes
 
@@ -621,18 +654,26 @@ How to map each question to what you find in the scenario logs:
 * **What is the name of the malicious archive that was transferred via SCP?**
 * **Answer:** `kernupd.tar.gz`
 
+<img width="1152" height="492" alt="kernupd name task 6" src="https://github.com/user-attachments/assets/91d89e13-70fc-4053-9ad0-e6a6ce901762" />
+
+---
 
 * **What was the full command line of the cryptominer launch?**
 * Look at the exact `proctitle=` or `EXECVE` (`a0`, `a1`, ...) for launching the cryptominer binary (`kernupd` in the VM scenario — such as `nohup /tmp/.apt/kernupd/kernupd` — check the exact `proctitle=` string in your log!).
 * *With the same command from previous question scroll down and find the full path.*
 * **Answer:** `nohup /tmp/.apt/kernupd/kernupd`
 
+<img width="1148" height="808" alt="full comand for kern tar gz" src="https://github.com/user-attachments/assets/cd8f41c1-fddf-43cd-8e8a-570ddade326b" />
+
+---
 
 * **Which IP address range did the attacker scan for an exposed SSH?**
 * Look at the `nc -zvw1 ... 22` lines seen in your VM screenshot (`10.10.12.1` through `10.10.12.10` on port 22).
 * **Answer:** `10.10.12.1-10.10.12.10`
 
+<img width="1146" height="767" alt="scan ip _edited" src="https://github.com/user-attachments/assets/60891fc3-c409-4ec8-bbb3-ac1df5dfb032" />
 
+---
 
 ### Extra SOC / DFIR & Interview Notes
 
