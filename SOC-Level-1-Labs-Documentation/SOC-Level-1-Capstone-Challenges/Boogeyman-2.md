@@ -1,4 +1,4 @@
-# Boogeyman 2
+# Boogeyman 2 👹
 
 The Boogeyman is back. Are you still afraid of the Boogeyman?
 
