@@ -17,7 +17,7 @@ Each report follows a standardized workflow:
 | Date | Alert | Verdict | Severity | Report |
 | :--- | :--- | :--- | :--- | :--- |
 | `2026-12-27` | Access to Blacklisted External URL Blocked by Firewall (`8816`) | `True Positive` | `High` | [View Report](./Alerts-in-Sentinel/Access-to-Blacklisted-External-URL-Blocked-by-Firewall.md) |
-| `2026-12-27` | Inbound Email Containing Suspicious External Link (`8814`) | `False Positive` | `Medium` | [View Report](./Alerts-in-Sentinel/Inbound-Email-Containing-Suspicious-External-Link.md |
+| `2026-12-27` | Inbound Email Containing Suspicious External Link (`8814`) | `False Positive` | `Medium` | [View Report](./Alerts-in-Sentinel/Inbound-Email-Containing-Suspicious-External-Link.md) |
 
 
 ## Templates
