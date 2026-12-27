@@ -25,9 +25,9 @@
 ---
 
 ## 3. Timeline (UTC)
-- `HH:MM:SS` — Initial event or delivery
-- `HH:MM:SS` — Execution or follow-up activity
-- `HH:MM:SS` — Alert triggered / analyst action
+- `HH:MM:SS` -> Initial event or delivery
+- `HH:MM:SS` -> Execution or follow-up activity
+- `HH:MM:SS` -> Alert triggered / analyst action
 
 ---
 
