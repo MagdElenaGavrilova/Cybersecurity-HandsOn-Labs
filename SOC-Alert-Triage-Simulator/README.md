@@ -16,7 +16,7 @@ Each report follows a standardized workflow:
 
 | Date | Alert | Verdict | Severity | Report |
 | :--- | :--- | :--- | :--- | :--- |
-| `2026-12-27` | Access to Blacklisted External URL Blocked by Firewall (`8816`) | `True Positive` | `High` | [View Report](./Access-to-Blacklisted-External-URL-Blocked-by-Firewall.md) |
+| `2026-12-27` | Access to Blacklisted External URL Blocked by Firewall (`8816`) | `True Positive` | `High` | [View Report](./Alerts/Access-to-Blacklisted-External-URL-Blocked-by-Firewall.md) |
 
 
 ## Templates
