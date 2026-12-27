@@ -16,7 +16,7 @@ Each report follows a standardized workflow:
 
 ```markdown
 | Date | Alert Name | Verdict | Severity | Report |
-| `2026-12-27` | Access to Blacklisted External URL Blocked by Firewall (`8816`) | `True Positive` | `High` | [View Report](SOC-Alert-Triage-Simulator/Access-to-Blacklisted-External URL-Blocked-by-Firewall.md) | 
+| `2026-12-27` | Access to Blacklisted External URL Blocked by Firewall (`8816`) | `True Positive` | `High` | [View Report](./Access-to-Blacklisted-External-URL-Blocked-by-Firewall-8816.md) | 
 ```
 
 
