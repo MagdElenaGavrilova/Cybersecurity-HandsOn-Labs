@@ -16,3 +16,6 @@ Each report follows a standardized workflow:
 | Date | Alert Name | Verdict | Severity | Report |
 | :--- | :--- | :--- | :--- | :--- |
 | — | *Coming soon* | — | — | — |
+
+## Templates
+- [SOC Alert Report Template](./Templates/SOC-Alert-Report-Template.md)
