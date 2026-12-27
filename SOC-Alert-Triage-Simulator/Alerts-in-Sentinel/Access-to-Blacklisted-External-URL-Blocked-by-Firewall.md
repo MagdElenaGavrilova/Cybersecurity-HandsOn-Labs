@@ -92,7 +92,7 @@ This is a clear **True Positive** (successfully blocked phishing click by the fi
 
 ## In the TryHackMe Write Case Report Field
 
-* **Alert ID:** 8816 - Access to Blacklisted External URL Blocked by Firewall
+* **Alert ID:** 8816 -> Access to Blacklisted External URL Blocked by Firewall
 * **Severity:** High
 * **Verdict:** True Positive
 * **Status:** Escalated to Tier 2 (Blocked by Firewall)
@@ -154,5 +154,9 @@ Internal host 10.20.2.17 attempted an outbound HTTP connection to a blacklisted 
 * **KQL Query Used (Microsoft Sentinel / Log Analytics):**
 
 ```
+union *
+| where * contains "3sHkX3da12340" or * contains "bit.ly"
+| project TimeGenerated, datasource_s, Action_s, SourceIP, DestinationIP, sender_s, recipient_s, subject_s
+| sort by TimeGenerated asc
 
 ```
