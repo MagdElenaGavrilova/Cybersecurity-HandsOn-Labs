@@ -13,9 +13,12 @@ Each report follows a standardized workflow:
 
 ## Solved Alerts Index
 
+
+```markdown
 | Date | Alert Name | Verdict | Severity | Report |
-| :--- | :--- | :--- | :--- | :--- |
-| — | *Coming soon* | — | — | — |
+| `2026-12-27` | Access to Blacklisted External URL Blocked by Firewall (`8816`) | `True Positive` | `High` | [View Report](./Access-to-Blacklisted-External-URL-Blocked-by-Firewal.md) | 
+```
+
 
 ## Templates
 - [SOC Alert Report Template](./Templates/SOC-Alert-Report-Template.md)
