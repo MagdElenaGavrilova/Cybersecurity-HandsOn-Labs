@@ -276,7 +276,7 @@ Verification: A Notepad window will open containing the hidden text.
 
 ---
 
-### 3. SDelete (Secure Delete — Dual-Use & MITRE ATT&CK)
+### 3. SDelete (Secure Delete Dual-Use & MITRE ATT&CK)
 
 * **What it does:** A command-line utility that securely deletes files/directories or cleanses free space on a logical disk by overwriting data using the DoD 5220.22-M clearing and sanitizing standard so it cannot be easily recovered with standard forensics tools.
 * **MITRE ATT&CK mapping (Adversary abuse):** Software ID: `S0195`
@@ -291,7 +291,7 @@ Verification: A Notepad window will open containing the hidden text.
 * "How would you check if a file on a Windows endpoint is hiding something or pretending to be a system binary?"
 "First, I'd use `sigcheck -u -e` to verify the file's digital signature, certificate chain, and whether it's a real executable regardless of extension. Then I'd check for NTFS Alternate Data Streams using Sysinternals `streams.exe` or PowerShell's `Get-Item -Stream *` and `Get-Content -Stream` to inspect hidden data or Mark-of-the-Web (`Zone.Identifier`)."
 
-### Sysinternals — Task 4 (File and Disk Utilities)
+### Sysinternals Task 4 (File and Disk Utilities)
 
 * **Sigcheck:** Checks version, timestamps, digital signatures/cert chains, and VirusTotal reputation.
 * Scan unsigned executables in `System32`: `sigcheck -u -e C:\Windows\System32`
@@ -352,6 +352,10 @@ Verification: A Notepad window will open containing the hidden text.
 
 ### 4. Question Check: WHOIS Lookup for the Remote Address
 
+<img width="900" height="157" alt="image" src="https://github.com/user-attachments/assets/35fa059f-a33c-4b0e-8781-26cef8545b17" />
+
+---
+
 * **How to get the exact answer in 10 seconds:**
 1. Look at the Remote Address column in the TCPView screenshot (or Resource Monitor screenshot) in your TryHackMe room.
 2. Ignore the port number (everything after `:`) and run a WHOIS lookup on the IP using:
@@ -363,6 +367,10 @@ Verification: A Notepad window will open containing the hidden text.
 
 
 * **Answer:** `Microsoft Corporation`
+
+<img width="1713" height="875" alt="image" src="https://github.com/user-attachments/assets/70af924d-2d78-4c0d-b140-a382e321bd40" />
+
+---
 
 ### 5. Extra SOC / DFIR
 
@@ -377,7 +385,7 @@ Verification: A Notepad window will open containing the hidden text.
 
 * **Fast workflow tip:** Right-click any suspicious row in TCPView to quickly check Process Properties or Whois, and pair it with Sigcheck (Task 4) to verify the binary's digital signature.
 
-### Sysinternals — Task 5 (Networking Utilities: TCPView)
+### Sysinternals Task 5 (Networking Utilities: TCPView)
 
 * **TCPView:** Real-time GUI showing all TCP/UDP endpoints, local/remote addresses, connection states, and owning processes (cleaner subset of `netstat`).
 * **Tcpvcon:** Included CLI version of TCPView for scripting/terminal triage.
@@ -417,7 +425,9 @@ Run Autoruns and inspect what are the new entries in the Image Hijacks tab compa
 * **What is the updated value?**
 * **Correct Answer:** `c:\tools\sysint\procexp.exe`
 
+<img width="961" height="865" alt="image" src="https://github.com/user-attachments/assets/896e91f8-1f2c-4471-8374-f984ceddbc07" />
 
+---
 
 ### 2. ProcDump (Memory & Crash Dumps)
 
@@ -443,7 +453,9 @@ Run Autoruns and inspect what are the new entries in the Image Hijacks tab compa
 * Useful options: Run at Logon and Replace Task Manager (note: Replace Task Manager actually creates an Image Hijack entry in Autoruns!).
 * Color coding: Quickly separates services, own processes, new/terminated processes, and packed/suspended items.
 
+<img width="697" height="386" alt="image" src="https://github.com/user-attachments/assets/5e71b840-d5b7-4d3b-b600-e027affaf170" />
 
+---
 
 ### 4. Process Monitor (ProcMon)
 
@@ -466,7 +478,7 @@ Run Autoruns and inspect what are the new entries in the Image Hijacks tab compa
 
 * **SOC detection takeaway:** Seeing `psexec.exe` / `PSEXESVC.exe` in Event Logs or on `ADMIN$` shares outside authorized IT administration is a major lateral movement red flag.
 
-### Sysinternals — Task 6 (Process Utilities)
+### Sysinternals Task 6 (Process Utilities)
 
 * **Autoruns:** Audits all Windows autostart/persistence locations (Run/RunOnce, Startup, Services, Winlogon, Image Hijacks). Check `Image Hijacks` for IFEO redirection.
 * **ProcDump:** CLI tool to capture process crash/memory dumps (GUI alternative: Process Explorer → Right-click → Create Dump). *Adversary abuse:* dumping `lsass.exe` for credential theft.
@@ -619,6 +631,10 @@ Run the Strings tool on `ZoomIt.exe`. What is the full path to the `.pdb` file?
 
 * **Answer:** `C:\agent\_work\112\s\Win32\Release\ZoomIt.pdb`
 
+<img width="1361" height="173" alt="image" src="https://github.com/user-attachments/assets/3ecb3cb7-e3f6-4938-8826-e92dbf019124" />
+
+---
+
 ### 3. Extra SOC / DFIR
 
 * **Why PDB paths matter in triage & malware analysis:** During initial static analysis, a `.pdb` string can expose build artifacts legitimate Microsoft/Sysinternals builds vs. stolen/recompiled binaries or threat-actor dev environments. Still, treat it as supporting context, never standalone proof (strings can be stripped, spoofed, or absent).
@@ -626,7 +642,7 @@ Run the Strings tool on `ZoomIt.exe`. What is the full path to the `.pdb` file?
 * **Wallpaper/context caveats (BgInfo):** Useful on lab/server VMs, though in production environments you should be mindful of what sensitive info (like internal IPs or hostnames) is exposed on shared/RDP screens.
 * **PowerShell / Linux parity:** On Linux/macOS or when scripting around Sysinternals, `strings` is a staple and in Windows DFIR you'll pair it with `sigcheck`, hashes, and PE headers rather than relying on raw strings alone.
 
-### Sysinternals — Task 9 (Miscellaneous)
+### Sysinternals Task 9 (Miscellaneous)
 
 * **BgInfo:** Overlays host/network info onto the Windows wallpaper (common on servers/RDP targets).
 * **RegJump:** Opens `regedit.exe` directly to a specified key (supports full hives and shortcuts like `HKLM`).
