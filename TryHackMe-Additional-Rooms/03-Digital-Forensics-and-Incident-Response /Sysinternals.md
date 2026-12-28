@@ -48,12 +48,16 @@ What is the last tool listed within the Sysinternals Suite?
 - **How to verify quickly:** Check the alphabetical rundown on your TryHackMe page (or inspect the ZoomIt / Z-prefixed entries in the official Microsoft Sysinternals Suite listing if that's what's shown in your room).
 - **Answer:** `ZoomIt`
 
+<img width="1366" height="952" alt="image" src="https://github.com/user-attachments/assets/51f2904c-39fd-4972-bd4d-f11035fa49b5" />
+
+---
+
 ## 4. Extra SOC / DFIR & Interview Value
 - **Why PATH matters in incident response:** During live triage or DFIR, typing `autoruns64.exe` or `tcpview.exe` from an elevated prompt saves seconds and existing sessions won't see PATH edits, which is why opening a fresh elevated `cmd.exe` is mandatory.
 - **Staging & integrity (OpSec):** On your own workstation, prefer verified Microsoft downloads/hashes and keep a clean, read-only/baseline toolkit folder (`C:\Tools\Sysint`) rather than scattering binaries across Downloads or Desktop.
 - **Living-off-the-land awareness:** Because adversaries also stage Sysinternals-style utilities or rename binaries, Tier 1 analysts should watch for unexpected execution paths, command-line arguments, and process ancestry not just the tool name.
 
-### Sysinternals — Task 2 (Installation & PATH Setup)
+### Sysinternals Task 2 (Installation & PATH Setup)
 - **Sources:** Utilities Index, category pages (e.g., Process Utilities), full Suite ZIP, and `https://live.sysinternals.com/`.
 - **Local Lab Path:** `C:\Tools\Sysint` (TryHackMe lab machine has no Internet access).
 - **PowerShell Install:** `Download-SysInternalsTools C:\Tools\Sysint`
@@ -123,7 +127,7 @@ Get-WindowsFeature WebDAV-Redirector | Format-Table -Autosize
 ```
 
 
-* **Method 2 — Map as a Network Drive and browse/run locally:**
+* **Method 2 Map as a Network Drive and browse/run locally:**
 ```dos
 net use * \\live.sysinternals.com\tools
 
@@ -236,8 +240,13 @@ Get-Content -Path "$HOME\Desktop\file.txt" -Stream "<STREAM_NAME>"
 
 (In `cmd.exe`, you can also read a known stream with `more < file.txt:<STREAM_NAME>` or `notepad file.txt:<STREAM_NAME>`.)
 * In Powershell:
+
+<img width="1078" height="857" alt="image" src="https://github.com/user-attachments/assets/a95b52e0-2b90-49a1-a386-b4421e6a5b3b" />
+
+---
+
 * In command prompt:
-* Избери една од овие команди директно во истиот CMD прозорец:
+* Choose one of these commands to run directly in the same CMD window:
 * **Using Sysinternals `streams.exe`:**
 ```dos
 C:\Tools\Sysint\streams.exe C:\Users\Administrator\Desktop\file.txt
@@ -245,27 +254,27 @@ C:\Tools\Sysint\streams.exe C:\Users\Administrator\Desktop\file.txt
 ```
 
 
-(This shows the name of the alternate stream, e.g. `:streamname:$DATA`.)
-* **Најбрзо (директно во CMD):**
+(This shows the name of the alternate stream, e.g., `:streamname:$DATA`.)
+* **Fastest method (directly in CMD):**
 ```dos
 more < C:\Users\Administrator\Desktop\file.txt:ads.txt
 
 ```
 
 
-Проверка: Веднаш под командата ќе се испише скриениот текст (26 карактери) — тоа е точниот одговор за Task 4.
-* **Алтернатива (отворање во Notepad):**
+Verification: The hidden text (26 characters) will appear immediately below the command — this is the correct answer for Task 4.
+* **Alternative (opening in Notepad):**
 ```dos
 notepad C:\Users\Administrator\Desktop\file.txt:ads.txt
 
 ```
 
 
-Проверка: Ќе се отвори Notepad прозорец со скриениот текст внатре.
+Verification: A Notepad window will open containing the hidden text.
 
+<img width="1083" height="472" alt="image" src="https://github.com/user-attachments/assets/0763ea53-0f7a-44fb-a44b-7ca6bd6a4727" />
 
-
-
+---
 
 ### 3. SDelete (Secure Delete — Dual-Use & MITRE ATT&CK)
 
